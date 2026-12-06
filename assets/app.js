@@ -291,3 +291,27 @@ document.getElementById("languageSwitch").value=initial;
 setLang(initial);
 }
 )();
+
+(()=>{
+const needs=document.getElementById('needsForm');
+if(needs) needs.addEventListener('submit',e=>{
+ e.preventDefault();
+ const goal=document.getElementById('goal').value;
+ const market=document.getElementById('market').value.trim();
+ const deliverable=document.getElementById('deliverable').value;
+ const budget=document.getElementById('budget').value.trim();
+ const goals={local:'مسیر پیشنهادی: تبلیغات محلی و هدف‌گیری مخاطبان همان شهر یا منطقه.',national:'مسیر پیشنهادی: کمپین سراسری با انتخاب کانال‌های متناسب با مخاطب داخل کشور.',global:'مسیر پیشنهادی: تبلیغات بین‌المللی؛ کشور، زبان، قوانین بازار و روش پرداخت باید بررسی شوند.',brand:'مسیر پیشنهادی: محتوای معرفی برند و کمپین آگاهی از برند.',sales:'مسیر پیشنهادی: تبلیغات متمرکز بر فروش و تبدیل مخاطب به مشتری.'};
+ const outputs={poster:'نوع خدمت: تولید پوستر و عکس تبلیغاتی.',video:'نوع خدمت: تولید ویدئو یا ریلز تبلیغاتی.',both:'نوع خدمت: بسته ترکیبی عکس و ویدئو.',campaign:'نوع خدمت: طراحی مسیر کمپین؛ اجرای تبلیغات نیازمند تأیید کانال‌ها و دسترسی‌هاست.',unsure:'نوع خدمت: مشاوره برای انتخاب خروجی مناسب.'};
+ const out=document.getElementById('needsResult');
+ out.style.display='block';
+ out.textContent=goals[goal]+'\n'+outputs[deliverable]+'\nبازار هدف: '+(market||'هنوز مشخص نشده')+'\nبودجه: '+(budget||'اعلام نشده')+'\nاین تحلیل اولیه است؛ پیش از ثبت سفارش نهایی، جزئیات با مشتری تأیید می‌شود.';
+});
+const consult=document.getElementById('consultForm');
+if(consult) consult.addEventListener('submit',e=>{
+ e.preventDefault();
+ const q=document.getElementById('consultQuestion').value.trim();
+ const out=document.getElementById('consultResult');
+ out.style.display='block';
+ out.textContent='سؤال شما ثبت شد: «'+q+'»\nبرای پاسخ دقیق و مستند، مشاور هوشمند باید به مدل زبانی و جست‌وجوی وب متصل باشد. این اتصال هنوز در نسخه نمایشی فعال نیست؛ بنابراین پاسخ ساختگی یا تأییدنشده ارائه نمی‌کنیم.';
+});
+})();
