@@ -1,52 +1,44 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="برگ‌آموز؛ برگه‌های تمرین و نمونه‌سؤال فارسی برای یادگیری بهتر دانش‌آموزان دبستان">
-<meta name="theme-color" content="#153b35">
-<title>برگ‌آموز | تمرین هوشمند، یادگیری شیرین</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="یارا AI؛ عکس محصولت را به محتوای تبلیغاتی حرفه‌ای تبدیل کن.">
+<meta name="theme-color" content="#6b43dc">
+<title>یارا AI | تبلیغات خلاقانه با هوش مصنوعی</title>
 <style>
-:root{--ink:#18332e;--muted:#60736d;--paper:#fffdf7;--green:#1f6556;--mint:#dff2e8;--orange:#f4a64b;--line:#e8e9df}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#f2f8f1,#fff8ec);color:var(--ink);font-family:Tahoma,"Noto Naskh Arabic",sans-serif;line-height:1.9}
-header{padding:22px 6vw;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-size:1.35rem;font-weight:900}.brand span{color:var(--green)}.tag{font-size:.86rem;color:var(--muted)}
-main{max-width:1080px;margin:auto;padding:24px 18px 70px}.hero{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,54px);display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;box-shadow:0 18px 50px #214b3510}
-h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.35;margin:8px 0 14px}.hero p{color:var(--muted);font-size:1.06rem}.pill{display:inline-block;background:var(--mint);color:var(--green);border-radius:99px;padding:5px 14px;font-size:.85rem;font-weight:700}
-.art{min-height:230px;border-radius:24px;background:radial-gradient(circle at 25% 25%,#ffe0a6 0 12%,transparent 13%),radial-gradient(circle at 75% 70%,#b8e2d0 0 16%,transparent 17%),linear-gradient(135deg,#e6f4e9,#fff0d6);display:grid;place-items:center;font-size:6rem}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btn{border:0;border-radius:13px;padding:12px 18px;font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}.primary{background:var(--green);color:white}.secondary{background:#f4ead9;color:#6e4b20}
-section{margin-top:34px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px}h2{font-size:1.55rem;margin:0 0 12px}.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}.card b{font-size:1.08rem}.emoji{font-size:2rem}
-.sheet{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,32px);margin-top:16px}.sheet h3{margin-top:0}.q{padding:12px 0;border-bottom:1px dashed #dfe5dc}.q:last-child{border:0}.opts{display:flex;gap:18px;flex-wrap:wrap;color:#425b53}.answers{display:none;background:#eef7ef;padding:14px 18px;border-radius:14px;margin-top:16px}.answers.show{display:block}
-footer{text-align:center;color:var(--muted);padding:28px 12px;font-size:.9rem}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.art{min-height:150px;font-size:4.5rem}.grid{grid-template-columns:1fr}header{padding:18px}}
-@media print{body{background:#fff}.no-print,header,.hero,.grid,footer{display:none!important}main{padding:0}.sheet{border:0;margin:0}.answers{display:block!important}}
+:root{--ink:#21183d;--muted:#716b83;--purple:#7047df;--pink:#ff6fae;--cyan:#62d8d2;--paper:#fff;--bg:#faf8ff;--line:#eee9f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#ffffffeb;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:1.5rem;font-weight:900;letter-spacing:-1px}.brand span{color:var(--purple)}.brand i{font-style:normal;color:var(--pink)}
+nav{display:flex;gap:24px;color:var(--muted);font-size:.93rem}.btn{border:0;border-radius:14px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(110deg,var(--purple),#9868f2);color:white;box-shadow:0 9px 22px #7047df35}.soft{background:#f0eaff;color:var(--purple)}
+.hero{padding:76px 0 54px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px}.eyebrow{display:inline-block;border:1px solid #e7ddff;background:#f4efff;color:var(--purple);padding:5px 14px;border-radius:30px;font-size:.85rem;font-weight:700}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.35;margin:18px 0}.grad{background:linear-gradient(90deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{color:var(--muted);font-size:1.08rem;max-width:600px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.note{font-size:.82rem;color:#8c849b;margin-top:16px}
+.visual{min-height:370px;position:relative;border-radius:34px;background:radial-gradient(circle at 25% 20%,#fff 0 7%,transparent 8%),linear-gradient(140deg,#e7dcff,#ffe0ef 58%,#d7fbf6);display:grid;place-items:center;overflow:hidden}.visual:before,.visual:after{content:"";position:absolute;border-radius:50%;background:#ffffff65}.visual:before{width:240px;height:240px;top:-90px;left:-65px}.visual:after{width:170px;height:170px;bottom:-65px;right:-45px}
+.product-art{position:relative;z-index:1;width:210px;height:250px;border-radius:32px;background:linear-gradient(145deg,#fff,#f2eaff);box-shadow:0 25px 55px #50358b35;display:grid;place-items:center;font-size:6rem;transform:rotate(-7deg);animation:float 5s ease-in-out infinite}.stamp{position:absolute;z-index:2;bottom:38px;right:25px;background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 12px 30px #513b7930;font-weight:900;color:var(--purple)}.stamp small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
+@keyframes float{50%{transform:translateY(-12px) rotate(-3deg)}}
+section{padding:54px 0}.section-title{text-align:center;margin-bottom:30px}.section-title h2{font-size:2rem;margin:0 0 5px}.section-title p{color:var(--muted);margin:0}
+.steps,.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{background:white;border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 12px 35px #35205c08}.num{width:42px;height:42px;border-radius:14px;background:#f0eaff;color:var(--purple);display:grid;place-items:center;font-weight:900;font-size:1.1rem}.tile h3{margin:12px 0 4px}.tile p{margin:0;color:var(--muted);font-size:.93rem}
+.sample-card{border-radius:22px;overflow:hidden;background:white;border:1px solid var(--line)}.sample-art{height:190px;display:grid;place-items:center;font-size:5rem;position:relative}.sample-art:after{content:"YARA AI";position:absolute;bottom:12px;left:12px;color:#fff;background:#21183d9c;border:1px solid #ffffff80;border-radius:8px;padding:2px 8px;font-size:.7rem;font-weight:900;letter-spacing:1px}.s1{background:linear-gradient(135deg,#ffe0ed,#f7b8d6)}.s2{background:linear-gradient(135deg,#d8f4eb,#9cdcc9)}.s3{background:linear-gradient(135deg,#e5ddff,#b9a4fa)}.sample-info{padding:15px 18px}.sample-info b{display:block}.sample-info span{color:var(--muted);font-size:.85rem}
+.order{background:linear-gradient(135deg,#f1eaff,#fff0f7);border:1px solid #e9ddff;border-radius:30px;padding:clamp(22px,5vw,44px);display:grid;grid-template-columns:.8fr 1.2fr;gap:32px}.order h2{font-size:2rem;margin:0}.order p{color:var(--muted)}form{background:#fff;border-radius:22px;padding:22px;border:1px solid var(--line)}label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 5px}input,select,textarea{width:100%;border:1px solid #e5deef;border-radius:12px;padding:12px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:90px;resize:vertical}.filebox{border:1.5px dashed #cbb9f2;border-radius:15px;padding:16px;text-align:center;background:#faf7ff}.preview{max-width:100%;max-height:180px;display:none;margin:12px auto 0;border-radius:12px}.formmsg{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#fff4e5;color:#82531b;font-size:.87rem}
+.faq{max-width:760px;margin:auto}.faq details{background:white;border:1px solid var(--line);border-radius:15px;padding:15px 18px;margin:10px 0}.faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--muted);margin-bottom:0}
+footer{background:#21183d;color:#fff;padding:30px 0;text-align:center}footer p{color:#c9c1d8;font-size:.85rem;margin:5px}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:42px}.visual{min-height:290px}.product-art{width:165px;height:205px}.steps,.samples{grid-template-columns:1fr}.order{grid-template-columns:1fr}.section-title h2{font-size:1.6rem}}
 </style>
 </head>
 <body>
-<header><div class="brand">🍃 <span>برگ‌آموز</span></div><div class="tag">تمرین هوشمند، یادگیری شیرین</div></header>
+<header><div class="wrap nav"><a class="brand" href="#"><i>✦</i> یارا <span>AI</span></a><nav><a href="#how">نحوه کار</a><a href="#samples">نمونه‌کارها</a><a href="#order">ثبت سفارش</a><a href="#faq">سؤالات</a></nav><a class="btn primary" href="#order">شروع سفارش</a></div></header>
 <main>
-<div class="hero">
-<div><span class="pill">کتابخانه برگه‌های آموزشی</span><h1>یادگیری، با قدم‌های کوچک و شیرین</h1><p>برگه‌های تمرین، نمونه‌سؤال و پاسخ‌نامه‌های قابل چاپ برای دانش‌آموزان دبستان؛ ساده، روشن و مناسب تمرین در خانه.</p><div class="actions"><a class="btn primary" href="#sample">دیدن نمونه رایگان</a><button class="btn secondary no-print" onclick="window.print()">چاپ یا ذخیره نمونه</button></div></div>
-<div class="art" aria-label="تصویر کتاب و مداد">📚✏️</div>
-</div>
-<section><div class="section-head"><div><h2>چه چیزی اینجا پیدا می‌کنی؟</h2><div class="muted">محتوای آموزشی کوتاه و کاربردی</div></div></div>
-<div class="grid">
-<div class="card"><div class="emoji">🧮</div><b>ریاضی دبستان</b><p class="muted">تمرین مرحله‌ای، مسئله و پاسخ تشریحی</p></div>
-<div class="card"><div class="emoji">🔬</div><b>علوم دبستان</b><p class="muted">مرور مفاهیم، پرسش و فعالیت خانگی</p></div>
-<div class="card"><div class="emoji">📝</div><b>آزمون و مرور</b><p class="muted">نمونه‌سؤال برای سنجش یادگیری</p></div>
-</div></section>
-<section id="sample"><h2>نمونه رایگان: ریاضی چهارم — کسرها</h2><p class="muted">ابتدا خودت پاسخ بده؛ سپس پاسخ‌نامه را باز کن.</p>
-<div class="sheet">
-<h3>برگه تمرین شماره ۱</h3>
-<div class="q"><b>۱) کدام کسر بزرگ‌تر است؟</b><div class="opts">الف) ۲/۵　 ب) ۴/۵　 ج) ۱/۵</div></div>
-<div class="q"><b>۲) یک کیک به ۸ قسمت مساوی تقسیم شده است. اگر ۳ قسمت خورده شود، چه کسری باقی می‌ماند؟</b><div class="opts">الف) ۳/۸　 ب) ۵/۸　 ج) ۸/۵</div></div>
-<div class="q"><b>۳) جای خالی را کامل کن: ۲/۶ = ؟/۳</b><div class="opts">الف) ۱　 ب) ۲　 ج) ۳</div></div>
-<div class="q"><b>۴) حاصل را بنویس: ۱/۷ + ۳/۷ = ؟</b><div class="opts">الف) ۴/۷　 ب) ۴/۱۴　 ج) ۳/۷</div></div>
-<div class="q"><b>۵) کدام کسر با ۱/۲ برابر است؟</b><div class="opts">الف) ۲/۳　 ب) ۳/۶　 ج) ۲/۵</div></div>
-<div class="actions no-print"><button class="btn primary" onclick="document.getElementById('answers').classList.toggle('show')">نمایش / پنهان‌کردن پاسخ‌نامه</button><button class="btn secondary" onclick="window.print()">چاپ برگه</button></div>
-<div id="answers" class="answers"><b>پاسخ‌نامه و توضیح:</b><ol><li>گزینه ب؛ وقتی مخرج‌ها برابرند، صورت بزرگ‌تر نشان‌دهنده کسر بزرگ‌تر است.</li><li>گزینه ب؛ از ۸ قسمت، ۳ قسمت خورده شده و ۵ قسمت باقی مانده است.</li><li>گزینه الف؛ با تقسیم صورت و مخرج ۲/۶ بر ۲، کسر ۱/۳ به‌دست می‌آید.</li><li>گزینه الف؛ مخرج‌ها برابرند، پس صورت‌ها را جمع می‌کنیم: ۴/۷.</li><li>گزینه ب؛ ۳/۶ با ساده‌کردن به ۱/۲ تبدیل می‌شود.</li></ol></div>
-</div></section>
-<section><div class="card"><b>بسته‌های تکمیلی</b><p class="muted">در حال آماده‌سازی: بسته‌های فصل‌به‌فصل همراه با پاسخ تشریحی و آزمون‌های سطح‌بندی‌شده. این نسخه فعلاً نمونه رایگان و معرفی پروژه است؛ پرداخت و تحویل خودکار هنوز متصل نشده است.</p></div></section>
+<div class="wrap hero"><div><span class="eyebrow">✦ استودیوی تبلیغات هوشمند</span><h1>محصولت را بده،<br><span class="grad">تبلیغ چشم‌گیر</span> تحویل بگیر</h1><p class="lead">با یارا AI برای محصولت ایده‌های تصویری و محتوای تبلیغاتی بساز. ساده، سریع و بدون نیاز به مهارت طراحی.</p><div class="hero-actions"><a class="btn primary" href="#order">ثبت سفارش آزمایشی ←</a><a class="btn soft" href="#samples">دیدن نمونه‌کارها</a></div><div class="note">نمونه‌های این صفحه نمایشی‌اند؛ تولید و تحویل واقعی پس از اتصال سرویس‌ها فعال می‌شود.</div></div><div class="visual"><div class="product-art">👜</div><div class="stamp">YARA AI<small>خلاقیت برای فروش بیشتر</small></div></div></div>
+<section id="how"><div class="wrap"><div class="section-title"><h2>در سه قدم تا تبلیغ محصول</h2><p>فرایند سفارش را ساده طراحی کرده‌ایم.</p></div><div class="steps"><article class="tile"><div class="num">۱</div><h3>عکس محصولت را بفرست</h3><p>یک عکس واضح از محصول انتخاب کن و نوع تبلیغ دلخواهت را مشخص کن.</p></article><article class="tile"><div class="num">۲</div><h3>سبک تبلیغ را انتخاب کن</h3><p>توضیحات، رنگ‌ها، پس‌زمینه و ایده موردنظرت را برای ما بنویس.</p></article><article class="tile"><div class="num">۳</div><h3>نتیجه را بررسی کن</h3><p>پس از فعال‌شدن تولید، خروجی را ببین، درخواست اصلاح بده و دریافت کن.</p></article></div></div></section>
+<section id="samples"><div class="wrap"><div class="section-title"><h2>گوشه‌ای از دنیای یارا</h2><p>نمونه‌های مفهومی برای دسته‌های مختلف محصول</p></div><div class="samples"><article class="sample-card"><div class="sample-art s1">🧴</div><div class="sample-info"><b>آرایشی و بهداشتی</b><span>فضای لطیف و مینیمال</span></div></article><article class="sample-card"><div class="sample-art s2">👟</div><div class="sample-info"><b>پوشاک و کفش</b><span>سبک مدرن و پرانرژی</span></div></article><article class="sample-card"><div class="sample-art s3">⌚</div><div class="sample-info"><b>اکسسوری و کالاهای لوکس</b><span>چیدمان شیک و حرفه‌ای</span></div></article></div></div></section>
+<section id="order"><div class="wrap order"><div><span class="eyebrow">سفارش شما</span><h2>برای محصولت یک تبلیغ متفاوت بساز</h2><p>اطلاعات اولیه را وارد کن. در نسخه آزمایشی فعلی، فرم فقط پیش‌نمایش محلی دارد و هنوز سفارشی به سرور ارسال یا پرداختی دریافت نمی‌شود.</p><p><b>نکته:</b> عکس محصول را با نور مناسب و کیفیت واضح بارگذاری کن.</p></div><form id="orderForm"><label for="customer">نام یا نام فروشگاه</label><input id="customer" required placeholder="مثلاً فروشگاه یسناگلی"><label for="contact">راه ارتباطی</label><input id="contact" required placeholder="شماره تماس یا ایمیل"><label for="kind">نوع خروجی</label><select id="kind"><option>عکس تبلیغاتی</option><option>ویدئوی تبلیغاتی</option><option>عکس و ویدئو</option></select><label for="details">توضیحات و سبک دلخواه</label><textarea id="details" placeholder="رنگ، پس‌زمینه، مدل، متن روی تبلیغ و..."></textarea><label>عکس محصول</label><div class="filebox"><input id="photo" type="file" accept="image/*" required><div id="fileHint">یک تصویر از محصول انتخاب کن</div><img id="preview" class="preview" alt="پیش‌نمایش عکس محصول"></div><button class="btn primary" style="width:100%;margin-top:16px" type="submit">ثبت آزمایشی سفارش</button><div class="formmsg" id="formmsg"></div></form></div></section>
+<section id="faq"><div class="wrap"><div class="section-title"><h2>سؤالات پرتکرار</h2><p>پاسخ کوتاه به پرسش‌های مهم</p></div><div class="faq"><details><summary>آیا این سایت در حال حاضر سفارش واقعی می‌گیرد؟</summary><p>خیر. این نسخه، وب‌سایت معرفی و پیش‌نمایش رابط کاربری است. برای سفارش واقعی باید سرور، ذخیره‌سازی، سرویس تولید هوش مصنوعی و درگاه پرداخت امن متصل شوند.</p></details><details><summary>آیا می‌توانم بعداً جزئیات تبلیغ را تغییر بدهم؟</summary><p>این قابلیت در نسخه نهایی در نظر گرفته شده است؛ مشتری باید بتواند توضیحات سفارش را اصلاح و درخواست بازبینی ثبت کند.</p></details><details><summary>آیا نمونه‌کارها خروجی واقعی مشتریان هستند؟</summary><p>خیر، تصاویر و طرح‌های این بخش صرفاً نمونه مفهومی برای نمایش ظاهر سایت هستند.</p></details></div></div></section>
 </main>
-<footer>برگ‌آموز · محتوای آموزشی مستقل و قابل چاپ · نسخه آغازین</footer>
+<footer><div class="wrap"><div class="brand">✦ یارا <span>AI</span></div><p>استودیوی خلاق تبلیغات محصول</p><p>© یارا AI — نسخه نمایشی اولیه</p></div></footer>
+<script>
+const photo=document.getElementById('photo'),preview=document.getElementById('preview'),hint=document.getElementById('fileHint');
+photo.addEventListener('change',()=>{const f=photo.files&&photo.files[0];if(!f)return;if(!f.type.startsWith('image/')){hint.textContent='لطفاً فایل تصویری انتخاب کن';return;}preview.src=URL.createObjectURL(f);preview.style.display='block';hint.textContent=f.name;});
+document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();const msg=document.getElementById('formmsg');msg.style.display='block';msg.textContent='پیش‌نمایش فرم تکمیل شد؛ اما هنوز سفارش ذخیره یا ارسال نشده است. پس از راه‌اندازی سرور و اتصال سرویس‌ها، ثبت سفارش واقعی فعال می‌شود.';});
+</script>
 </body></html>
