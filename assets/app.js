@@ -1,49 +1,293 @@
-const photo=document.getElementById('photo'),preview=document.getElementById('preview'),hint=document.getElementById('fileHint');
-photo.addEventListener('change',()=>{const f=photo.files&&photo.files[0];
+const photo=document.getElementById('photo'),
+preview=document.getElementById('preview'),
+hint=document.getElementById('fileHint');
+photo.addEventListener('change',
+()=>{
+const f=photo.files&&photo.files[0];
 if(!f)return;
-if(!f.type.startsWith('image/')){hint.textContent='لطفاً فایل تصویری انتخاب کن';
+if(!f.type.startsWith('image/')){
+hint.textContent='لطفاً فایل تصویری انتخاب کن';
 return;
-}preview.src=URL.createObjectURL(f);
+}
+preview.src=URL.createObjectURL(f);
 preview.style.display='block';
 hint.textContent=f.name;
-});
-document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();
+}
+);
+document.getElementById('orderForm').addEventListener('submit',
+e=>{
+e.preventDefault();
 const msg=document.getElementById('formmsg');
 msg.style.display='block';
 msg.textContent='پیش‌نمایش فرم تکمیل شد؛ اما هنوز سفارش ذخیره یا ارسال نشده است. پس از راه‌اندازی سرور و اتصال سرویس‌ها، ثبت سفارش واقعی فعال می‌شود.';
-});
+}
+);
 
 
 (()=>{
 const dict={
-en:{how:"How it works",samples:"Portfolio",order:"Place an order",faq:"FAQ",start:"Start order",eyebrow:"✦ AI advertising studio",headline:"Show us your product,<br><span class='grad'>get a stunning ad</span>",lead:"Create professional advertising visuals and content for your product with Yara AI. Simple, fast, and no design skills required.",try:"Try an order",view:"View portfolio",howtitle:"Three steps to your product ad",howdesc:"We've made ordering simple.",step1:"Upload your product photo",step1d:"Choose a clear product photo and select the type of ad you need.",step2:"Choose an advertising style",step2d:"Tell us your preferred colors, background, and creative direction.",step3:"Review your result",step3d:"Preview the result, request revisions, and receive your final file when production is enabled.",sampletitle:"A glimpse into Yara",sampledesc:"Concept examples for different product categories",orderTitle:"Create a distinctive ad for your product",orderDesc:"Enter your initial details. This demo form only previews locally; it does not yet send an order or collect payment.",name:"Name or store",contact:"Contact information",kind:"Output type",details:"Description and preferred style",photo:"Product photo",choose:"Choose a product image",submit:"Preview order",faqtitle:"Frequently asked questions",footer:"Creative studio for product advertising"},
-ar:{how:"كيف نعمل",samples:"أعمالنا",order:"اطلب الآن",faq:"الأسئلة",start:"ابدأ الطلب",eyebrow:"✦ استوديو إعلانات ذكي",headline:"أرسل منتجك،<br><span class='grad'>واستلم إعلاناً مميزاً</span>",lead:"أنشئ صوراً ومحتوى إعلانياً احترافياً لمنتجك مع يارا AI بسهولة وسرعة.",try:"ابدأ طلباً تجريبياً",view:"شاهد الأعمال",howtitle:"ثلاث خطوات لإعلان منتجك",howdesc:"جعلنا الطلب بسيطاً.",step1:"أرسل صورة المنتج",step1d:"اختر صورة واضحة وحدد نوع الإعلان المطلوب.",step2:"اختر أسلوب الإعلان",step2d:"اكتب الألوان والخلفية والفكرة التي تفضلها.",step3:"راجع النتيجة",step3d:"شاهد المعاينة واطلب التعديلات واستلم الملف النهائي عند تفعيل الإنتاج.",sampletitle:"لمحة من عالم يارا",sampledesc:"أمثلة تصميمية لفئات منتجات مختلفة",orderTitle:"أنشئ إعلاناً مميزاً لمنتجك",orderDesc:"هذا النموذج تجريبي محلي ولا يرسل طلباً أو يستقبل مدفوعات بعد.",name:"الاسم أو اسم المتجر",contact:"وسيلة التواصل",kind:"نوع الملف",details:"التفاصيل والأسلوب المفضل",photo:"صورة المنتج",choose:"اختر صورة المنتج",submit:"معاينة الطلب",faqtitle:"الأسئلة الشائعة",footer:"استوديو إبداعي لإعلانات المنتجات"},
-es:{how:"Cómo funciona",samples:"Portafolio",order:"Hacer un pedido",faq:"Preguntas",start:"Empezar pedido",eyebrow:"✦ Estudio de publicidad con IA",headline:"Muéstranos tu producto,<br><span class='grad'>recibe un anuncio increíble</span>",lead:"Crea imágenes y contenido publicitario profesional para tu producto con Yara AI, de forma sencilla y rápida.",try:"Pedido de prueba",view:"Ver portafolio",howtitle:"Tres pasos para anunciar tu producto",howdesc:"Hemos simplificado el proceso.",step1:"Sube la foto de tu producto",step1d:"Elige una foto clara y selecciona el tipo de anuncio.",step2:"Elige el estilo del anuncio",step2d:"Indica los colores, el fondo y la idea que prefieres.",step3:"Revisa el resultado",step3d:"Previsualiza, solicita cambios y recibe el archivo final cuando la producción esté activa.",sampletitle:"Un vistazo a Yara",sampledesc:"Ejemplos conceptuales para distintas categorías",orderTitle:"Crea un anuncio único para tu producto",orderDesc:"Este formulario de demostración solo funciona localmente; todavía no envía pedidos ni cobra pagos.",name:"Nombre o tienda",contact:"Datos de contacto",kind:"Tipo de resultado",details:"Detalles y estilo preferido",photo:"Foto del producto",choose:"Elige una imagen",submit:"Vista previa del pedido",faqtitle:"Preguntas frecuentes",footer:"Estudio creativo de publicidad de productos"},
-fr:{how:"Fonctionnement",samples:"Portfolio",order:"Commander",faq:"FAQ",start:"Commencer",eyebrow:"✦ Studio publicitaire IA",headline:"Présentez votre produit,<br><span class='grad'>recevez une publicité remarquable</span>",lead:"Créez facilement des visuels et contenus publicitaires professionnels avec Yara AI.",try:"Commande test",view:"Voir le portfolio",howtitle:"Trois étapes pour votre publicité",howdesc:"Nous avons simplifié la commande.",step1:"Ajoutez la photo du produit",step1d:"Choisissez une photo nette et le type de publicité souhaité.",step2:"Choisissez un style publicitaire",step2d:"Indiquez vos couleurs, votre arrière-plan et votre idée.",step3:"Vérifiez le résultat",step3d:"Prévisualisez, demandez des modifications et recevez le fichier final lorsque la production sera activée.",sampletitle:"Découvrez Yara",sampledesc:"Exemples conceptuels par catégorie de produits",orderTitle:"Créez une publicité unique pour votre produit",orderDesc:"Ce formulaire de démonstration fonctionne localement et n'envoie pas encore de commande ni de paiement.",name:"Nom ou boutique",contact:"Coordonnées",kind:"Type de résultat",details:"Détails et style souhaité",photo:"Photo du produit",choose:"Choisir une image",submit:"Aperçu de la commande",faqtitle:"Questions fréquentes",footer:"Studio créatif de publicité produit"},
-tr:{how:"Nasıl çalışır",samples:"Portföy",order:"Sipariş ver",faq:"SSS",start:"Siparişe başla",eyebrow:"✦ Yapay zekâ reklam stüdyosu",headline:"Ürününü göster,<br><span class='grad'>etkileyici reklamını al</span>",lead:"Yara AI ile ürününüz için profesyonel reklam görselleri ve içerikleri kolayca oluşturun.",try:"Deneme siparişi",view:"Portföyü gör",howtitle:"Ürün reklamınız için üç adım",howdesc:"Sipariş sürecini kolaylaştırdık.",step1:"Ürün fotoğrafını yükle",step1d:"Net bir fotoğraf seçin ve reklam türünü belirleyin.",step2:"Reklam stilini seç",step2d:"Renkleri, arka planı ve istediğiniz fikri belirtin.",step3:"Sonucu incele",step3d:"Önizleyin, düzenleme isteyin ve üretim açıldığında son dosyayı alın.",sampletitle:"Yara dünyasından bir bakış",sampledesc:"Farklı ürün kategorileri için örnek tasarımlar",orderTitle:"Ürününüz için farklı bir reklam oluşturun",orderDesc:"Bu demo formu yalnızca yerel önizleme yapar; henüz sipariş göndermez veya ödeme almaz.",name:"Ad veya mağaza",contact:"İletişim bilgisi",kind:"Çıktı türü",details:"Açıklama ve tercih edilen stil",photo:"Ürün fotoğrafı",choose:"Ürün görseli seçin",submit:"Siparişi önizle",faqtitle:"Sık sorulan sorular",footer:"Ürün reklamları için yaratıcı stüdyo"},
-de:{how:"So funktioniert es",samples:"Portfolio",order:"Bestellen",faq:"FAQ",start:"Bestellung starten",eyebrow:"✦ KI-Werbestudio",headline:"Zeigen Sie Ihr Produkt,<br><span class='grad'>erhalten Sie eine starke Anzeige</span>",lead:"Erstellen Sie mit Yara AI einfach und schnell professionelle Werbebilder und Inhalte für Ihr Produkt.",try:"Testbestellung",view:"Portfolio ansehen",howtitle:"In drei Schritten zur Produktwerbung",howdesc:"Wir haben den Bestellprozess vereinfacht.",step1:"Produktfoto hochladen",step1d:"Wählen Sie ein klares Foto und die gewünschte Werbeart.",step2:"Werbestil auswählen",step2d:"Geben Sie Farben, Hintergrund und Ihre Idee an.",step3:"Ergebnis prüfen",step3d:"Vorschau ansehen, Änderungen anfordern und nach Aktivierung der Produktion die finale Datei erhalten.",sampletitle:"Ein Einblick in Yara",sampledesc:"Konzeptbeispiele für verschiedene Produktkategorien",orderTitle:"Erstellen Sie eine besondere Werbung für Ihr Produkt",orderDesc:"Dieses Demoformular funktioniert nur lokal und sendet noch keine Bestellung und nimmt keine Zahlung entgegen.",name:"Name oder Geschäft",contact:"Kontaktinformationen",kind:"Ausgabeart",details:"Details und gewünschter Stil",photo:"Produktf foto",choose:"Produktbild auswählen",submit:"Bestellung ansehen",faqtitle:"Häufige Fragen",footer:"Kreativstudio für Produktwerbung"}
-};
-const original={};
+en:{
+how:"How it works",
+samples:"Portfolio",
+order:"Place an order",
+faq:"FAQ",
+start:"Start order",
+eyebrow:"✦ AI advertising studio",
+headline:"Show us your product,<br><span class='grad'>get a stunning ad</span>",
+lead:"Create professional advertising visuals and content for your product with Yara AI. Simple, fast, and no design skills required.",
+try:"Try an order",
+view:"View portfolio",
+howtitle:"Three steps to your product ad",
+howdesc:"We've made ordering simple.",
+step1:"Upload your product photo",
+step1d:"Choose a clear product photo and select the type of ad you need.",
+step2:"Choose an advertising style",
+step2d:"Tell us your preferred colors, background, and creative direction.",
+step3:"Review your result",
+step3d:"Preview the result, request revisions, and receive your final file when production is enabled.",
+sampletitle:"A glimpse into Yara",
+sampledesc:"Concept examples for different product categories",
+orderTitle:"Create a distinctive ad for your product",
+orderDesc:"Enter your initial details. This demo form only previews locally; it does not yet send an order or collect payment.",
+name:"Name or store",
+contact:"Contact information",
+kind:"Output type",
+details:"Description and preferred style",
+photo:"Product photo",
+choose:"Choose a product image",
+submit:"Preview order",
+faqtitle:"Frequently asked questions",
+footer:"Creative studio for product advertising"}
+,
+ar:{
+how:"كيف نعمل",
+samples:"أعمالنا",
+order:"اطلب الآن",
+faq:"الأسئلة",
+start:"ابدأ الطلب",
+eyebrow:"✦ استوديو إعلانات ذكي",
+headline:"أرسل منتجك،<br><span class='grad'>واستلم إعلاناً مميزاً</span>",
+lead:"أنشئ صوراً ومحتوى إعلانياً احترافياً لمنتجك مع يارا AI بسهولة وسرعة.",
+try:"ابدأ طلباً تجريبياً",
+view:"شاهد الأعمال",
+howtitle:"ثلاث خطوات لإعلان منتجك",
+howdesc:"جعلنا الطلب بسيطاً.",
+step1:"أرسل صورة المنتج",
+step1d:"اختر صورة واضحة وحدد نوع الإعلان المطلوب.",
+step2:"اختر أسلوب الإعلان",
+step2d:"اكتب الألوان والخلفية والفكرة التي تفضلها.",
+step3:"راجع النتيجة",
+step3d:"شاهد المعاينة واطلب التعديلات واستلم الملف النهائي عند تفعيل الإنتاج.",
+sampletitle:"لمحة من عالم يارا",
+sampledesc:"أمثلة تصميمية لفئات منتجات مختلفة",
+orderTitle:"أنشئ إعلاناً مميزاً لمنتجك",
+orderDesc:"هذا النموذج تجريبي محلي ولا يرسل طلباً أو يستقبل مدفوعات بعد.",
+name:"الاسم أو اسم المتجر",
+contact:"وسيلة التواصل",
+kind:"نوع الملف",
+details:"التفاصيل والأسلوب المفضل",
+photo:"صورة المنتج",
+choose:"اختر صورة المنتج",
+submit:"معاينة الطلب",
+faqtitle:"الأسئلة الشائعة",
+footer:"استوديو إبداعي لإعلانات المنتجات"}
+,
+es:{
+how:"Cómo funciona",
+samples:"Portafolio",
+order:"Hacer un pedido",
+faq:"Preguntas",
+start:"Empezar pedido",
+eyebrow:"✦ Estudio de publicidad con IA",
+headline:"Muéstranos tu producto,<br><span class='grad'>recibe un anuncio increíble</span>",
+lead:"Crea imágenes y contenido publicitario profesional para tu producto con Yara AI, de forma sencilla y rápida.",
+try:"Pedido de prueba",
+view:"Ver portafolio",
+howtitle:"Tres pasos para anunciar tu producto",
+howdesc:"Hemos simplificado el proceso.",
+step1:"Sube la foto de tu producto",
+step1d:"Elige una foto clara y selecciona el tipo de anuncio.",
+step2:"Elige el estilo del anuncio",
+step2d:"Indica los colores, el fondo y la idea que prefieres.",
+step3:"Revisa el resultado",
+step3d:"Previsualiza, solicita cambios y recibe el archivo final cuando la producción esté activa.",
+sampletitle:"Un vistazo a Yara",
+sampledesc:"Ejemplos conceptuales para distintas categorías",
+orderTitle:"Crea un anuncio único para tu producto",
+orderDesc:"Este formulario de demostración solo funciona localmente; todavía no envía pedidos ni cobra pagos.",
+name:"Nombre o tienda",
+contact:"Datos de contacto",
+kind:"Tipo de resultado",
+details:"Detalles y estilo preferido",
+photo:"Foto del producto",
+choose:"Elige una imagen",
+submit:"Vista previa del pedido",
+faqtitle:"Preguntas frecuentes",
+footer:"Estudio creativo de publicidad de productos"}
+,
+fr:{
+how:"Fonctionnement",
+samples:"Portfolio",
+order:"Commander",
+faq:"FAQ",
+start:"Commencer",
+eyebrow:"✦ Studio publicitaire IA",
+headline:"Présentez votre produit,<br><span class='grad'>recevez une publicité remarquable</span>",
+lead:"Créez facilement des visuels et contenus publicitaires professionnels avec Yara AI.",
+try:"Commande test",
+view:"Voir le portfolio",
+howtitle:"Trois étapes pour votre publicité",
+howdesc:"Nous avons simplifié la commande.",
+step1:"Ajoutez la photo du produit",
+step1d:"Choisissez une photo nette et le type de publicité souhaité.",
+step2:"Choisissez un style publicitaire",
+step2d:"Indiquez vos couleurs, votre arrière-plan et votre idée.",
+step3:"Vérifiez le résultat",
+step3d:"Prévisualisez, demandez des modifications et recevez le fichier final lorsque la production sera activée.",
+sampletitle:"Découvrez Yara",
+sampledesc:"Exemples conceptuels par catégorie de produits",
+orderTitle:"Créez une publicité unique pour votre produit",
+orderDesc:"Ce formulaire de démonstration fonctionne localement et n'envoie pas encore de commande ni de paiement.",
+name:"Nom ou boutique",
+contact:"Coordonnées",
+kind:"Type de résultat",
+details:"Détails et style souhaité",
+photo:"Photo du produit",
+choose:"Choisir une image",
+submit:"Aperçu de la commande",
+faqtitle:"Questions fréquentes",
+footer:"Studio créatif de publicité produit"}
+,
+tr:{
+how:"Nasıl çalışır",
+samples:"Portföy",
+order:"Sipariş ver",
+faq:"SSS",
+start:"Siparişe başla",
+eyebrow:"✦ Yapay zekâ reklam stüdyosu",
+headline:"Ürününü göster,<br><span class='grad'>etkileyici reklamını al</span>",
+lead:"Yara AI ile ürününüz için profesyonel reklam görselleri ve içerikleri kolayca oluşturun.",
+try:"Deneme siparişi",
+view:"Portföyü gör",
+howtitle:"Ürün reklamınız için üç adım",
+howdesc:"Sipariş sürecini kolaylaştırdık.",
+step1:"Ürün fotoğrafını yükle",
+step1d:"Net bir fotoğraf seçin ve reklam türünü belirleyin.",
+step2:"Reklam stilini seç",
+step2d:"Renkleri, arka planı ve istediğiniz fikri belirtin.",
+step3:"Sonucu incele",
+step3d:"Önizleyin, düzenleme isteyin ve üretim açıldığında son dosyayı alın.",
+sampletitle:"Yara dünyasından bir bakış",
+sampledesc:"Farklı ürün kategorileri için örnek tasarımlar",
+orderTitle:"Ürününüz için farklı bir reklam oluşturun",
+orderDesc:"Bu demo formu yalnızca yerel önizleme yapar; henüz sipariş göndermez veya ödeme almaz.",
+name:"Ad veya mağaza",
+contact:"İletişim bilgisi",
+kind:"Çıktı türü",
+details:"Açıklama ve tercih edilen stil",
+photo:"Ürün fotoğrafı",
+choose:"Ürün görseli seçin",
+submit:"Siparişi önizle",
+faqtitle:"Sık sorulan sorular",
+footer:"Ürün reklamları için yaratıcı stüdyo"}
+,
+de:{
+how:"So funktioniert es",
+samples:"Portfolio",
+order:"Bestellen",
+faq:"FAQ",
+start:"Bestellung starten",
+eyebrow:"✦ KI-Werbestudio",
+headline:"Zeigen Sie Ihr Produkt,<br><span class='grad'>erhalten Sie eine starke Anzeige</span>",
+lead:"Erstellen Sie mit Yara AI einfach und schnell professionelle Werbebilder und Inhalte für Ihr Produkt.",
+try:"Testbestellung",
+view:"Portfolio ansehen",
+howtitle:"In drei Schritten zur Produktwerbung",
+howdesc:"Wir haben den Bestellprozess vereinfacht.",
+step1:"Produktfoto hochladen",
+step1d:"Wählen Sie ein klares Foto und die gewünschte Werbeart.",
+step2:"Werbestil auswählen",
+step2d:"Geben Sie Farben, Hintergrund und Ihre Idee an.",
+step3:"Ergebnis prüfen",
+step3d:"Vorschau ansehen, Änderungen anfordern und nach Aktivierung der Produktion die finale Datei erhalten.",
+sampletitle:"Ein Einblick in Yara",
+sampledesc:"Konzeptbeispiele für verschiedene Produktkategorien",
+orderTitle:"Erstellen Sie eine besondere Werbung für Ihr Produkt",
+orderDesc:"Dieses Demoformular funktioniert nur lokal und sendet noch keine Bestellung und nimmt keine Zahlung entgegen.",
+name:"Name oder Geschäft",
+contact:"Kontaktinformationen",
+kind:"Ausgabeart",
+details:"Details und gewünschter Stil",
+photo:"Produktf foto",
+choose:"Produktbild auswählen",
+submit:"Bestellung ansehen",
+faqtitle:"Häufige Fragen",
+footer:"Kreativstudio für Produktwerbung"}
+}
+;
+const original={
+}
+;
 document.querySelectorAll("[data-t]").forEach(el=>original[el.dataset.t]=el.innerHTML);
-const selectors={eyebrow:".hero .eyebrow",headline:".hero h1",lead:".hero .lead",try:".hero-actions .primary",view:".hero-actions .soft",howtitle:"#how h2",howdesc:"#how .section-title p",step1:"#how .tile:nth-child(1) h3",step1d:"#how .tile:nth-child(1) p",step2:"#how .tile:nth-child(2) h3",step2d:"#how .tile:nth-child(2) p",step3:"#how .tile:nth-child(3) h3",step3d:"#how .tile:nth-child(3) p",sampletitle:"#samples h2",sampledesc:"#samples .section-title p",orderTitle:".order h2",orderDesc:".order>div p",faqtitle:"#faq h2",footer:"footer .wrap>p"};
-function setLang(lang){const d=dict[lang]||dict.en;
+const selectors={
+eyebrow:".hero .eyebrow",
+headline:".hero h1",
+lead:".hero .lead",
+try:".hero-actions .primary",
+view:".hero-actions .soft",
+howtitle:"#how h2",
+howdesc:"#how .section-title p",
+step1:"#how .tile:nth-child(1) h3",
+step1d:"#how .tile:nth-child(1) p",
+step2:"#how .tile:nth-child(2) h3",
+step2d:"#how .tile:nth-child(2) p",
+step3:"#how .tile:nth-child(3) h3",
+step3d:"#how .tile:nth-child(3) p",
+sampletitle:"#samples h2",
+sampledesc:"#samples .section-title p",
+orderTitle:".order h2",
+orderDesc:".order>div p",
+faqtitle:"#faq h2",
+footer:"footer .wrap>p"}
+;
+function setLang(lang){
+const d=dict[lang]||dict.en;
 document.documentElement.lang=lang;
 document.document.documentElement.dir=lang==="fa"||lang==="ar"?"rtl":"ltr";
 document.querySelectorAll("[data-t]").forEach(el=>el.innerHTML=lang==="fa"?original[el.dataset.t]:d[el.dataset.t]||original[el.dataset.t]);
-for(const [k,s] of Object.entries(selectors)){const el=document.querySelector(s);
+for(const [k,
+s] of Object.entries(selectors)){
+const el=document.querySelector(s);
 if(el&&d[k])el.innerHTML=d[k];
-}const labels=document.querySelectorAll("#orderForm label");
-const keys=["name","contact","kind","details","photo"];
-labels.forEach((el,i)=>{if(d[keys[i]])el.textContent=d[keys[i]]});
+}
+const labels=document.querySelectorAll("#orderForm label");
+const keys=["name",
+"contact",
+"kind",
+"details",
+"photo"];
+labels.forEach((el,
+i)=>{
+if(d[keys[i]])el.textContent=d[keys[i]]}
+);
 const hint=document.getElementById("fileHint");
 if(hint)hint.textContent=d.choose||"Choose a product image";
 const btn=document.querySelector("#orderForm button");
 if(btn)btn.textContent=d.submit||"Preview order";
 }
-document.getElementById("languageSwitch").addEventListener("change",e=>setLang(e.target.value));
-const detected=(navigator.language||"en").slice(0,2);
-const supported=["fa","en","ar","es","fr","tr","de"];
+document.getElementById("languageSwitch").addEventListener("change",
+e=>setLang(e.target.value));
+const detected=(navigator.language||"en").slice(0,
+2);
+const supported=["fa",
+"en",
+"ar",
+"es",
+"fr",
+"tr",
+"de"];
 const initial=supported.includes(detected)?detected:"en";
 document.getElementById("languageSwitch").value=initial;
 setLang(initial);
-})();
+}
+)();
