@@ -1,6 +1,17 @@
 const photo=document.getElementById('photo'),preview=document.getElementById('preview'),hint=document.getElementById('fileHint');
-photo.addEventListener('change',()=>{const f=photo.files&&photo.files[0];if(!f)return;if(!f.type.startsWith('image/')){hint.textContent='لطفاً فایل تصویری انتخاب کن';return;}preview.src=URL.createObjectURL(f);preview.style.display='block';hint.textContent=f.name;});
-document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();const msg=document.getElementById('formmsg');msg.style.display='block';msg.textContent='پیش‌نمایش فرم تکمیل شد؛ اما هنوز سفارش ذخیره یا ارسال نشده است. پس از راه‌اندازی سرور و اتصال سرویس‌ها، ثبت سفارش واقعی فعال می‌شود.';});
+photo.addEventListener('change',()=>{const f=photo.files&&photo.files[0];
+if(!f)return;
+if(!f.type.startsWith('image/')){hint.textContent='لطفاً فایل تصویری انتخاب کن';
+return;
+}preview.src=URL.createObjectURL(f);
+preview.style.display='block';
+hint.textContent=f.name;
+});
+document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();
+const msg=document.getElementById('formmsg');
+msg.style.display='block';
+msg.textContent='پیش‌نمایش فرم تکمیل شد؛ اما هنوز سفارش ذخیره یا ارسال نشده است. پس از راه‌اندازی سرور و اتصال سرویس‌ها، ثبت سفارش واقعی فعال می‌شود.';
+});
 
 
 (()=>{
@@ -15,7 +26,24 @@ de:{how:"So funktioniert es",samples:"Portfolio",order:"Bestellen",faq:"FAQ",sta
 const original={};
 document.querySelectorAll("[data-t]").forEach(el=>original[el.dataset.t]=el.innerHTML);
 const selectors={eyebrow:".hero .eyebrow",headline:".hero h1",lead:".hero .lead",try:".hero-actions .primary",view:".hero-actions .soft",howtitle:"#how h2",howdesc:"#how .section-title p",step1:"#how .tile:nth-child(1) h3",step1d:"#how .tile:nth-child(1) p",step2:"#how .tile:nth-child(2) h3",step2d:"#how .tile:nth-child(2) p",step3:"#how .tile:nth-child(3) h3",step3d:"#how .tile:nth-child(3) p",sampletitle:"#samples h2",sampledesc:"#samples .section-title p",orderTitle:".order h2",orderDesc:".order>div p",faqtitle:"#faq h2",footer:"footer .wrap>p"};
-function setLang(lang){const d=dict[lang]||dict.en;document.documentElement.lang=lang;document.document.documentElement.dir=lang==="fa"||lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-t]").forEach(el=>el.innerHTML=lang==="fa"?original[el.dataset.t]:d[el.dataset.t]||original[el.dataset.t]);for(const [k,s] of Object.entries(selectors)){const el=document.querySelector(s);if(el&&d[k])el.innerHTML=d[k];}const labels=document.querySelectorAll("#orderForm label");const keys=["name","contact","kind","details","photo"];labels.forEach((el,i)=>{if(d[keys[i]])el.textContent=d[keys[i]]});const hint=document.getElementById("fileHint");if(hint)hint.textContent=d.choose||"Choose a product image";const btn=document.querySelector("#orderForm button");if(btn)btn.textContent=d.submit||"Preview order";}
+function setLang(lang){const d=dict[lang]||dict.en;
+document.documentElement.lang=lang;
+document.document.documentElement.dir=lang==="fa"||lang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-t]").forEach(el=>el.innerHTML=lang==="fa"?original[el.dataset.t]:d[el.dataset.t]||original[el.dataset.t]);
+for(const [k,s] of Object.entries(selectors)){const el=document.querySelector(s);
+if(el&&d[k])el.innerHTML=d[k];
+}const labels=document.querySelectorAll("#orderForm label");
+const keys=["name","contact","kind","details","photo"];
+labels.forEach((el,i)=>{if(d[keys[i]])el.textContent=d[keys[i]]});
+const hint=document.getElementById("fileHint");
+if(hint)hint.textContent=d.choose||"Choose a product image";
+const btn=document.querySelector("#orderForm button");
+if(btn)btn.textContent=d.submit||"Preview order";
+}
 document.getElementById("languageSwitch").addEventListener("change",e=>setLang(e.target.value));
-const detected=(navigator.language||"en").slice(0,2);const supported=["fa","en","ar","es","fr","tr","de"];const initial=supported.includes(detected)?detected:"en";document.getElementById("languageSwitch").value=initial;setLang(initial);
+const detected=(navigator.language||"en").slice(0,2);
+const supported=["fa","en","ar","es","fr","tr","de"];
+const initial=supported.includes(detected)?detected:"en";
+document.getElementById("languageSwitch").value=initial;
+setLang(initial);
 })();
