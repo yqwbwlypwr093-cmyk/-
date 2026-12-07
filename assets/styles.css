@@ -24,3 +24,7 @@ footer{background:#21183d;color:#fff;padding:30px 0;text-align:center}footer p{c
 
 .agent-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:22px}.agent-card,.need-box,.consult-box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 12px 35px #35205c08}.agent-icon{font-size:2rem}.agent-card h3,.need-box h3,.consult-box h3{margin:8px 0}.agent-card p,.agent-card li,.consult-box p{color:var(--muted);font-size:.93rem}.agent-card ul{padding-right:20px}.need-box,.consult-box{max-width:820px;margin:18px auto}.agent-result{display:none;margin-top:14px;padding:14px;border-radius:14px;background:#f2edff;color:#39256f;white-space:pre-line}.consult-box .soft{margin-top:12px}#needsForm button,#consultForm button{width:100%;margin-top:14px}
 @media(max-width:760px){.agent-grid{grid-template-columns:1fr}}
+
+footer a{color:var(--purple);text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid #ff6fae;outline-offset:3px}
+input,select,textarea,button{font:inherit}
