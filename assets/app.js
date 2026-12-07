@@ -365,7 +365,7 @@ if(consult) consult.addEventListener('submit',e=>{
  const readSession=()=>{try{return JSON.parse(sessionStorage.getItem('yara_customer_session')||'null')}catch{return null}};
  const saveSession=s=>{if(s&&s.access_token)sessionStorage.setItem('yara_customer_session',JSON.stringify(s));};
  const clearSession=()=>sessionStorage.removeItem('yara_customer_session');
- const showMessage=(message,isError=false)=>{ $('authMessage').style.display='block';$('authMessage').textContent=message;$('authMessage').style.color=isError?'#b42318':''; };
+ const showMessage=(message,isError=false)=>{ $('authMessage').hidden=false;$('authMessage').textContent=message;$('authMessage').classList.toggle('is-error',isError); };
  const authRequest=async(path,body)=>{
    const response=await fetch(projectUrl+'/auth/v1/'+path,{method:'POST',headers:{'content-type':'application/json','apikey':publishableKey},body:JSON.stringify(body)});
    const data=await response.json().catch(()=>({}));
@@ -374,7 +374,7 @@ if(consult) consult.addEventListener('submit',e=>{
  };
  const setMode=next=>{
    mode=next;
-   $('authName').style.display=mode==='signup'?'block':'none';
+   $('authName').hidden=mode!=='signup';
    $('authName').required=mode==='signup';
    $('authPassword').autocomplete=mode==='signup'?'new-password':'current-password';
    $('authSubmit').textContent=mode==='signup'?'ساخت حساب':'ورود به حساب';
