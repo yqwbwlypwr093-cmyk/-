@@ -26,7 +26,14 @@ function safeText(value, max = 2000) {
 }
 
 async function createLead(request, env) {
-  const body = await request.json();
+  if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
+    return json({ error: "json_required" }, 415);
+  }
+  const declaredLength = Number(request.headers.get("content-length") || "0");
+  if (declaredLength > 12000) return json({ error: "request_too_large" }, 413);
+  let body;
+  try { body = await request.json(); }
+  catch { return json({ error: "invalid_json" }, 400); }
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   if (!env.LEAD_RATE_LIMIT) return json({ error: "rate_limit_not_configured" }, 503);
   const bucket = `lead:${ip}`;
@@ -43,6 +50,12 @@ async function createLead(request, env) {
   });
   const captcha = await captchaResponse.json();
   if (!captcha.success) return json({ error: "captcha_failed" }, 400);
+  const expectedHosts = (env.ALLOWED_ORIGIN || "").split(",").map(value => {
+    try { return new URL(value.trim()).hostname; } catch { return ""; }
+  }).filter(Boolean);
+  if (!captcha.hostname || !expectedHosts.includes(captcha.hostname)) {
+    return json({ error: "captcha_hostname_mismatch" }, 400);
+  }
   await env.LEAD_RATE_LIMIT.put(bucket, String(count + 1), { expirationTtl: 3600 });
   const contact = safeText(body.contact, 240);
   const name = safeText(body.name, 120);
