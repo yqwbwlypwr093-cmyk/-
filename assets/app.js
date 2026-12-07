@@ -23,14 +23,42 @@ preview.style.display='block';
 hint.textContent=f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB';
 }
 );
-document.getElementById('orderForm').addEventListener('submit',
-e=>{
+document.getElementById('orderForm').addEventListener('submit', async e=>{
 e.preventDefault();
+const form=e.currentTarget;
 const msg=document.getElementById('formmsg');
+const apiBase=(document.documentElement.dataset.apiBase||'').replace(/\\/$/,'');
+const button=form.querySelector('button[type="submit"]');
 msg.style.display='block';
-msg.textContent='پیش‌نمایش فرم تکمیل شد؛ اما هنوز سفارش ذخیره یا ارسال نشده است. پس از راه‌اندازی سرور و اتصال سرویس‌ها، ثبت سفارش واقعی فعال می‌شود.';
+if(!apiBase){
+msg.textContent='درگاه هنوز به سرور متصل نشده است. ابتدا باید اطلاعات پذیرنده زرین‌پال و تنظیمات امن سرور ثبت و تأیید شود؛ هیچ مبلغی دریافت نشده است.';
+return;
 }
-);
+const payload={
+name:document.getElementById('customer').value.trim(),
+contact:document.getElementById('contact').value.trim(),
+details:document.getElementById('details').value.trim(),
+plan:document.getElementById('paymentPlan').value
+};
+button.disabled=true;
+button.textContent='در حال اتصال امن به درگاه...';
+try{
+const response=await fetch(apiBase+'/v1/payments/create',{
+method:'POST',
+headers:{'content-type':'application/json'},
+body:JSON.stringify(payload)
+});
+const data=await response.json();
+if(!response.ok) throw new Error(data.message||data.error||'payment_setup_failed');
+if(!data.redirect_url) throw new Error('payment_url_missing');
+msg.textContent='سفارش اولیه ایجاد شد؛ در حال انتقال به درگاه بانکی...';
+window.location.assign(data.redirect_url);
+}catch(error){
+msg.textContent=error.message==='plan_not_configured'?'قیمت این بسته هنوز توسط مدیریت تنظیم نشده است.':error.message==='rate_limited'?'تعداد درخواست‌ها زیاد است؛ کمی بعد دوباره تلاش کن.':'درخواست پرداخت انجام نشد؛ هیچ پولی کسر نشده است. ('+error.message+')';
+button.disabled=false;
+button.textContent='ثبت سفارش و پرداخت';
+}
+});
 
 
 (()=>{
