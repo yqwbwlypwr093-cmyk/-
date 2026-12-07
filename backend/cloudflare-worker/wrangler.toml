@@ -1,0 +1,7 @@
+name = "yara-ai-api"
+main = "src/index.js"
+compatibility_date = "2026-12-07"
+
+[vars]
+# Replace with the exact public website origin after deployment.
+ALLOWED_ORIGIN = "https://yqwbwlypwr093-cmyk.github.io"
