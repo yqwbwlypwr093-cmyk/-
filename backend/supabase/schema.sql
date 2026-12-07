@@ -74,3 +74,12 @@ create policy "customers read own payment status" on public.payment_events
 
 -- Admin mutations must be implemented through a separately authenticated server
 -- role/claim. Do not grant admin access by trusting a browser-supplied flag.
+
+
+-- Explicit least-privilege Data API grants (added during live project setup).
+-- Public clients cannot read or write leads or create/modify orders/payments.
+grant usage on schema public to authenticated, service_role;
+grant select on public.orders to authenticated;
+grant select, insert on public.order_messages to authenticated;
+grant select on public.payment_events to authenticated;
+grant all on public.leads, public.orders, public.order_messages, public.payment_events to service_role;
