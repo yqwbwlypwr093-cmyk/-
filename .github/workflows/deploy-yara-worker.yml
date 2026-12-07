@@ -20,8 +20,20 @@ jobs:
         env:
           LEAD_RATE_LIMIT_KV_ID: ${{ vars.LEAD_RATE_LIMIT_KV_ID }}
         run: |
+          set -euo pipefail
           test -n "$LEAD_RATE_LIMIT_KV_ID" || { echo "Missing repository variable LEAD_RATE_LIMIT_KV_ID"; exit 1; }
           sed -i "s/REPLACE_WITH_KV_NAMESPACE_ID/$LEAD_RATE_LIMIT_KV_ID/" backend/cloudflare-worker/wrangler.toml
+
+      - name: Deploy Worker
+        working-directory: backend/cloudflare-worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          wrangler deploy
 
       - name: Set server secrets
         working-directory: backend/cloudflare-worker
@@ -34,17 +46,10 @@ jobs:
           TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
         run: |
           set -euo pipefail
-          for key in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID SUPABASE_URL SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY TURNSTILE_SECRET_KEY; do
+          for key in SUPABASE_URL SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY TURNSTILE_SECRET_KEY; do
             test -n "${!key}" || { echo "Missing required GitHub secret: $key"; exit 1; }
           done
           printf '%s' "$SUPABASE_URL" | wrangler secret put SUPABASE_URL
           printf '%s' "$SUPABASE_ANON_KEY" | wrangler secret put SUPABASE_ANON_KEY
           printf '%s' "$SUPABASE_SERVICE_ROLE_KEY" | wrangler secret put SUPABASE_SERVICE_ROLE_KEY
           printf '%s' "$TURNSTILE_SECRET_KEY" | wrangler secret put TURNSTILE_SECRET_KEY
-
-      - name: Deploy Worker
-        working-directory: backend/cloudflare-worker
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: wrangler deploy
