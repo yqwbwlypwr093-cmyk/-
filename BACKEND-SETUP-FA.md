@@ -21,10 +21,10 @@
    - `SUPABASE_URL`
    - `SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY` (به‌صورت Secret)
-   - `ALLOWED_ORIGIN` (مبدأ دقیق سایت منتشرشده، بدون مسیر)
+   - `ALLOWED_ORIGIN` (مبدأ دقیق سایت منتشرشده، بدون مسیر)\n   - `TURNSTILE_SECRET_KEY` (Secret؛ برای جلوگیری از ارسال رباتی فرم)\n6. یک KV namespace بساز و با نام `LEAD_RATE_LIMIT` به Worker متصل کن؛ محدودیت اولیه هر IP پنج درخواست در ساعت است.\n7. یک سایت Cloudflare Turnstile بساز و ویجت آن را بعداً به فرم سایت وصل کن؛ تا آن زمان فرم عمومی عمداً درخواست را نمی‌پذیرد.
 5. فایل `wrangler.toml` فقط تنظیم اولیه است؛ مبدأ مجاز را پس از انتقال سایت به میزبان نهایی دقیق کن.
 
-## ۳) آزمایش
+## ۳) آزمایش\n- برای ثبت سرنخ، Cloudflare Turnstile و KV باید تنظیم شده باشند؛ این محافظت عمداً fail-closed است.
 - `GET /health` باید پاسخ ok بدهد.
 - `POST /v1/leads` فقط درخواست اولیه را ثبت می‌کند؛ سفارش، قرارداد یا پرداخت ایجاد نمی‌کند.
 - `GET /v1/orders` فقط برای کاربر واردشده با access token معتبر قابل استفاده است.
