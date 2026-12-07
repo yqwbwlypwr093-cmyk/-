@@ -352,3 +352,78 @@ if(consult) consult.addEventListener('submit',e=>{
  out.textContent='سؤال شما ثبت شد: «'+q+'»\nبرای پاسخ دقیق و مستند، مشاور هوشمند باید به مدل زبانی و جست‌وجوی وب متصل باشد. این اتصال هنوز در نسخه نمایشی فعال نیست؛ بنابراین پاسخ ساختگی یا تأییدنشده ارائه نمی‌کنیم.';
 });
 })();
+
+
+// Yara customer account: Supabase Auth REST API. Only the public publishable key is used here.
+(()=> {
+ const projectUrl='https://tubdtfzeibqhvtguankk.supabase.co';
+ const publishableKey='sb_publishable_cwGeOFnKk8xKTrQFgAIYoQ_KzPGIY3y';
+ const form=document.getElementById('authForm');
+ if(!form)return;
+ const $=id=>document.getElementById(id);
+ let mode='login';
+ const readSession=()=>{try{return JSON.parse(sessionStorage.getItem('yara_customer_session')||'null')}catch{return null}};
+ const saveSession=s=>{if(s&&s.access_token)sessionStorage.setItem('yara_customer_session',JSON.stringify(s));};
+ const clearSession=()=>sessionStorage.removeItem('yara_customer_session');
+ const showMessage=(message,isError=false)=>{ $('authMessage').style.display='block';$('authMessage').textContent=message;$('authMessage').style.color=isError?'#b42318':''; };
+ const authRequest=async(path,body)=>{
+   const response=await fetch(projectUrl+'/auth/v1/'+path,{method:'POST',headers:{'content-type':'application/json','apikey':publishableKey},body:JSON.stringify(body)});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(data.msg||data.message||data.error_description||data.error||'درخواست ورود انجام نشد.');
+   return data;
+ };
+ const setMode=next=>{
+   mode=next;
+   $('authName').style.display=mode==='signup'?'block':'none';
+   $('authName').required=mode==='signup';
+   $('authPassword').autocomplete=mode==='signup'?'new-password':'current-password';
+   $('authSubmit').textContent=mode==='signup'?'ساخت حساب':'ورود به حساب';
+   $('authModeLogin').className='btn '+(mode==='login'?'primary':'soft');
+   $('authModeSignup').className='btn '+(mode==='signup'?'primary':'soft');
+ };
+ const loadOrders=async()=>{
+   const session=readSession(), base=(document.documentElement.dataset.apiBase||'').replace(/\/$/,'');
+   if(!session?.access_token){$('customerOrders').textContent='برای مشاهده سفارش‌ها ابتدا وارد شوید.';return;}
+   if(!base){$('customerOrders').textContent='حساب شما فعال است؛ فهرست سفارش‌ها پس از استقرار API یارا نمایش داده می‌شود. در حال حاضر سفارش واقعی ثبت نمی‌شود.';return;}
+   $('customerOrders').textContent='در حال دریافت سفارش‌ها...';
+   try{
+     const response=await fetch(base+'/v1/orders',{headers:{authorization:'Bearer '+session.access_token}});
+     const data=await response.json();
+     if(!response.ok)throw new Error(data.error||'orders_unavailable');
+     if(!data.orders?.length){$('customerOrders').textContent='هنوز سفارشی برای این حساب ثبت نشده است.';return;}
+     $('customerOrders').replaceChildren();
+     data.orders.forEach(order=>{
+       const item=document.createElement('div');item.className='tile';
+       const title=document.createElement('b');title.textContent=order.service_type||'سفارش یارا';
+       const status=document.createElement('p');status.textContent='وضعیت: '+order.status+' · مبلغ: '+order.total_amount+' '+order.currency;
+       item.append(title,status);$('customerOrders').append(item);
+     });
+   }catch(e){$('customerOrders').textContent='دریافت سفارش‌ها ممکن نشد. پس از استقرار و اتصال API دوباره تلاش کنید.';}
+ };
+ const renderSession=()=>{
+   const s=readSession();
+   $('customerDashboard').style.display=s?'block':'none';
+   form.style.display=s?'none':'block';
+   if(s){$('customerEmail').textContent=s.user?.email||'حساب مشتری';loadOrders();}
+ };
+ $('authModeLogin').addEventListener('click',()=>setMode('login'));
+ $('authModeSignup').addEventListener('click',()=>setMode('signup'));
+ form.addEventListener('submit',async e=>{
+   e.preventDefault();$('authSubmit').disabled=true;
+   try{
+     const email=$('authEmail').value.trim(),password=$('authPassword').value;
+     if(mode==='signup'){
+       const data=await authRequest('signup',{email,password,data:{full_name:$('authName').value.trim()}});
+       if(data.access_token){saveSession(data);showMessage('حساب ساخته شد و وارد شدید.');renderSession();}
+       else showMessage('درخواست ثبت‌نام ثبت شد. اگر تأیید ایمیل فعال باشد، لینک تأیید به ایمیل شما ارسال می‌شود؛ سپس وارد شوید.');
+     }else{
+       const data=await authRequest('token?grant_type=password',{email,password});
+       saveSession(data);showMessage('ورود موفق بود.');renderSession();
+     }
+   }catch(err){showMessage(err.message||'خطا در ورود یا ثبت‌نام.',true);}
+   finally{$('authSubmit').disabled=false;}
+ });
+ $('refreshOrders').addEventListener('click',loadOrders);
+ $('authSignout').addEventListener('click',()=>{clearSession();form.reset();setMode('login');renderSession();showMessage('از حساب خارج شدید.');});
+ setMode('login');renderSession();
+})();
