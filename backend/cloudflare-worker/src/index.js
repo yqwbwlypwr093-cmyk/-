@@ -142,7 +142,7 @@ async function createPayment(request, env) {
   const [order] = await orderResponse.json();
   if (!order?.id) return json({ error: "order_create_failed" }, 502);
 
-  const callback = `${new URL(request.url).origin}/v1/payments/callback`;
+  const callback = required(env, "PAYMENT_CALLBACK_URL");
   const zarin = await fetch("https://payment.zarinpal.com/pg/v4/payment/request.json", {
     method: "POST",
     headers: { "content-type": "application/json", accept: "application/json" },
