@@ -112,7 +112,7 @@ async function createPayment(request, env) {
   const bucket = `pay:${ip}`;
   const count = Number(await env.LEAD_RATE_LIMIT.get(bucket) || "0");
   if (count >= 3) return json({ error: "rate_limited" }, 429);
-  const plan = plans[safeText(body.plan, 30)];
+  const authHeader = request.headers.get("authorization") || "";\n  const customer = authHeader.startsWith("Bearer ") ? await verifyUser(request, env) : null;\n  if (authHeader && !customer) return json({ error: "authentication_invalid" }, 401);\n  const plan = plans[safeText(body.plan, 30)];
   if (!plan) return json({ error: "invalid_plan" }, 400);
   const amount = Number(env[plan.priceKey]);
   if (!Number.isSafeInteger(amount) || amount < 10000 || amount > 500000) {
@@ -129,7 +129,7 @@ async function createPayment(request, env) {
     method: "POST",
     headers: { prefer: "return=representation" },
     body: JSON.stringify({
-      customer_id: null,
+      customer_id: customer?.id || null,
       service_type: plan.label,
       market: "IR",
       scope: `مشتری: ${name}؛ راه تماس: ${contact}؛ توضیحات: ${details}`,
