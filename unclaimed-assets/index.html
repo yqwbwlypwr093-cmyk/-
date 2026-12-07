@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="سامانه راهنمای جست‌وجوی دارایی‌های مطالبه‌نشده از مسیر منابع رسمی و قانونی">
+<title>پیگیر دارایی | سامانه راهنمای دارایی‌های مطالبه‌نشده</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#182338;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{background:linear-gradient(120deg,#102b49,#176b70);color:#fff;padding:42px max(5vw,18px)}
+header h1{font-size:clamp(24px,4vw,38px);margin:8px 0}header p{max-width:800px}
+main{max-width:1100px;margin:24px auto;padding:0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e1e8f0;border-radius:16px;padding:18px;box-shadow:0 8px 24px #17324d0b}
+a{color:#08718b;font-weight:bold}small,.muted{color:#637287}.pill{display:inline-block;border-radius:30px;padding:4px 12px;background:#fff1c8;color:#684e00;font-size:12px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccd6e2;border-radius:9px;margin:5px 0 12px;font:inherit}
+button{border:0;background:#145e72;color:#fff;border-radius:9px;padding:11px 18px;font:inherit;cursor:pointer}
+.notice{border-right:4px solid #d69a25;background:#fff8e7;padding:14px;border-radius:9px}
+footer{text-align:center;color:#697789;padding:30px}
+</style></head><body>
+<header><span class="pill">نسخه آزمایشی راهنمای رسمی</span><h1>پیگیر دارایی‌های مطالبه‌نشده</h1>
+<p>راهنمای شروع جست‌وجو در سامانه‌های رسمی کشورها. مالکیت و پرداخت فقط توسط مرجع قانونی و به ذی‌حق واقعی تأیید می‌شود.</p></header>
+<main>
+<div class="notice"><b>مهم:</b> این وب‌سایت فعلاً سامانه جست‌وجوی خودکار یا وکیل/نماینده قانونی نیست. هیچ پولی دریافت نمی‌کند، هیچ ادعایی به نام شما ثبت نمی‌کند و نتیجه یا بازیابی دارایی را تضمین نمی‌کند. برای حفظ امنیت، رمز، کد یک‌بارمصرف، کلید خصوصی یا تصویر کامل مدارک هویتی را در این صفحه وارد نکنید.</div>
+<h2>منابع رسمی شروع جست‌وجو</h2><section class="grid">
+<article class="card"><h3>ایالات متحده</h3><p>راهنمای رسمی دولت فدرال برای پول‌های مطالبه‌نشده و مسیرهای ایالتی.</p><a href="https://www.usa.gov/unclaimed-money" target="_blank" rel="noopener">بازکردن USA.gov</a><p><small>برای اموال ایالتی، ایالت‌های محل سکونت قبلی را جداگانه بررسی کنید.</small></p></article>
+<article class="card"><h3>آمریکا – فهرست ایالت‌ها</h3><p>فهرست مسیرهای جست‌وجوی رسمی برنامه‌های ایالتی.</p><a href="https://unclaimed.org/search/" target="_blank" rel="noopener">بازکردن NAUPA</a></article>
+<article class="card"><h3>کانادا</h3><p>دفتر رسمی دارایی‌های مطالبه‌نشده بانک مرکزی کانادا.</p><a href="https://www.unclaimedproperties.bankofcanada.ca/" target="_blank" rel="noopener">بازکردن بانک مرکزی</a></article>
+<article class="card"><h3>بریتانیا</h3><p>اطلاعات دولت بریتانیا درباره طرح دارایی‌های راکد و مسیرهای بازپس‌گیری.</p><a href="https://www.gov.uk/government/publications/the-dormant-accounts-scheme" target="_blank" rel="noopener">بازکردن GOV.UK</a></article>
+<article class="card"><h3>استرالیا</h3><p>جست‌وجوی پول‌های مطالبه‌نشده از طریق راهنمای دولتی Moneysmart.</p><a href="https://moneysmart.gov.au/find-unclaimed-money" target="_blank" rel="noopener">بازکردن Moneysmart</a></article>
+<article class="card"><h3>فرانسه</h3><p>راهنمای رسمی درباره حساب‌های غیرفعال و سامانه Ciclade.</p><a href="https://www.service-public.fr/particuliers/vosdroits/F2233" target="_blank" rel="noopener">بازکردن Service-Public</a></article>
+</section>
+<h2>ثبت یادداشت پرونده – فقط روی همین دستگاه</h2><section class="card"><p class="muted">این فرم اطلاعات را به سرور نمی‌فرستد؛ فقط در حافظه مرورگر همین دستگاه ذخیره می‌شود. اطلاعات شخصی حساس وارد نکنید.</p>
+<label>کشور</label><select id="country"><option>ایالات متحده</option><option>کانادا</option><option>بریتانیا</option><option>استرالیا</option><option>فرانسه</option><option>سایر</option></select>
+<label>نوع دارایی احتمالی</label><select id="kind"><option>حساب یا سپرده بانکی</option><option>سهام یا سود سهام</option><option>بیمه یا مستمری</option><option>چک یا وجه دولتی</option><option>سایر</option></select>
+<label>یادداشت غیرحساس (مثلاً نام سازمان یا لینک رسمی)</label><textarea id="note" rows="3" placeholder="هیچ شماره حساب، شناسه هویتی یا مدرک محرمانه ننویسید"></textarea>
+<button id="save">ذخیره یادداشت روی این دستگاه</button><p id="status" class="muted" aria-live="polite"></p><div id="entries"></div></section>
+<h2>قواعد اجباری پیش از هر پیگیری</h2><section class="card"><ol>
+<li>فقط از وب‌سایت رسمی دولت، بانک مرکزی، نهاد ناظر یا مؤسسه نگهدارنده دارایی استفاده کنید.</li>
+<li>خودِ مالک یا نماینده‌ای که مجوز معتبر دارد، باید هویت و مالکیت را به مرجع رسمی ثابت کند.</li>
+<li>قوانین نمایندگی، ثبت حرفه‌ای و سقف کارمزد در همان کشور باید پیش از دریافت هرگونه حق‌الزحمه بررسی شود.</li>
+<li>کمیسیون ۱۰٪ صرفاً هدف تجاری مشروط است؛ اگر قانون آن را منع یا محدود کند، کارمزد باید حذف یا کاهش یابد.</li>
+<li>وجه بازیابی‌شده باید مستقیم به صاحب قانونی پرداخت شود؛ این کسب‌وکار نباید پول مشتری را نگهداری کند.</li>
+<li>هیچ ادعای موفقیت، مبلغ دارایی یا احتمال بازیابی پیش از تأیید مرجع رسمی مطرح نشود.</li>
+</ol></section>
+<h2>وضعیت امکانات</h2><section class="grid">
+<div class="card"><b>فهرست منابع رسمی</b><p>فعال – لینک‌ها قابل دسترسی هستند.</p></div>
+<div class="card"><b>یادداشت محلی</b><p>فعال – فقط روی مرورگر دستگاه کاربر.</p></div>
+<div class="card"><b>جست‌وجوی خودکار پرونده‌ها</b><p>غیرفعال – نیازمند API مجاز هر مرجع و قواعد کشوری است.</p></div>
+<div class="card"><b>قرارداد و کمیسیون</b><p>پیش‌نویس موجود؛ استفاده نیازمند بررسی وکیل محلی است.</p></div>
+<div class="card"><b>ورود مشتری، پرداخت و ایجنت‌ها</b><p>غیرفعال – هنوز به سرور، احراز هویت و سرویس‌های قانونی متصل نشده‌اند.</p></div>
+</section>
+</main><footer>پیگیر دارایی · نسخه آزمایشی · عدم تضمین بازیابی یا ارائه خدمات حقوقی</footer>
+<script>
+const key='asset-tracker-notes-v1';
+function render(){let a=[];try{a=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}document.getElementById('entries').innerHTML=a.map((x,i)=>'<div class="card" style="margin-top:8px"><b>'+x.country+' – '+x.kind+'</b><p>'+x.note.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</p><button data-i="'+i+'">حذف</button></div>').join('');document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.i,1);localStorage.setItem(key,JSON.stringify(a));render()})}
+document.getElementById('save').onclick=()=>{const note=document.getElementById('note').value.trim();if(!note){document.getElementById('status').textContent='ابتدا یک یادداشت غیرحساس بنویسید.';return}let a=[];try{a=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}a.push({country:document.getElementById('country').value,kind:document.getElementById('kind').value,note});localStorage.setItem(key,JSON.stringify(a));document.getElementById('note').value='';document.getElementById('status').textContent='یادداشت فقط روی همین دستگاه ذخیره شد.';render()};render();
+</script></body></html>
