@@ -45,7 +45,7 @@ button.textContent='در حال اتصال امن به درگاه...';
 try{
 const response=await fetch(apiBase+'/v1/payments/create',{
 method:'POST',
-headers:{'content-type':'application/json'},
+headers:{'content-type':'application/json',...(sessionStorage.getItem('yara_customer_session')?{authorization:'Bearer '+JSON.parse(sessionStorage.getItem('yara_customer_session')).access_token}:{})},
 body:JSON.stringify(payload)
 });
 const data=await response.json();
