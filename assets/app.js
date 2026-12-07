@@ -5,13 +5,22 @@ photo.addEventListener('change',
 ()=>{
 const f=photo.files&&photo.files[0];
 if(!f)return;
-if(!f.type.startsWith('image/')){
-hint.textContent='لطفاً فایل تصویری انتخاب کن';
+const allowed=['image/jpeg','image/png','image/webp'];
+if(!allowed.includes(f.type)){
+photo.value='';preview.removeAttribute('src');preview.style.display='none';
+hint.textContent='فقط فایل JPG، PNG یا WebP مجاز است.';
 return;
 }
-preview.src=URL.createObjectURL(f);
+if(f.size>8*1024*1024){
+photo.value='';preview.removeAttribute('src');preview.style.display='none';
+hint.textContent='حجم عکس باید کمتر از ۸ مگابایت باشد.';
+return;
+}
+if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);
+const objectUrl=URL.createObjectURL(f);preview.dataset.objectUrl=objectUrl;
+preview.src=objectUrl;
 preview.style.display='block';
-hint.textContent=f.name;
+hint.textContent=f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB';
 }
 );
 document.getElementById('orderForm').addEventListener('submit',
