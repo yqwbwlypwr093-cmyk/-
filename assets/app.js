@@ -424,6 +424,6 @@ if(consult) consult.addEventListener('submit',e=>{
    finally{$('authSubmit').disabled=false;}
  });
  $('refreshOrders').addEventListener('click',loadOrders);
- $('authSignout').addEventListener('click',()=>{clearSession();form.reset();setMode('login');renderSession();showMessage('از حساب خارج شدید.');});
+ $('authSignout').addEventListener('click',async()=>{const s=readSession();if(s?.access_token){try{await fetch(projectUrl+'/auth/v1/logout',{method:'POST',headers:{apikey:publishableKey,authorization:'Bearer '+s.access_token}});}catch{}}clearSession();form.reset();setMode('login');renderSession();showMessage('از حساب خارج شدید.');});
  setMode('login');renderSession();
 })();
