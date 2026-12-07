@@ -44,12 +44,20 @@ jobs:
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+          ZARINPAL_MERCHANT_ID: ${{ secrets.ZARINPAL_MERCHANT_ID }}
+          PRICE_POSTER_TOMAN: ${{ vars.PRICE_POSTER_TOMAN }}
+          PRICE_VIDEO_TOMAN: ${{ vars.PRICE_VIDEO_TOMAN }}
+          PRICE_BUNDLE_TOMAN: ${{ vars.PRICE_BUNDLE_TOMAN }}
         run: |
           set -euo pipefail
-          for key in SUPABASE_URL SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY TURNSTILE_SECRET_KEY; do
+          for key in SUPABASE_URL SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY TURNSTILE_SECRET_KEY ZARINPAL_MERCHANT_ID PRICE_POSTER_TOMAN PRICE_VIDEO_TOMAN PRICE_BUNDLE_TOMAN; do
             test -n "${!key}" || { echo "Missing required GitHub secret: $key"; exit 1; }
           done
           printf '%s' "$SUPABASE_URL" | wrangler secret put SUPABASE_URL
           printf '%s' "$SUPABASE_ANON_KEY" | wrangler secret put SUPABASE_ANON_KEY
           printf '%s' "$SUPABASE_SERVICE_ROLE_KEY" | wrangler secret put SUPABASE_SERVICE_ROLE_KEY
           printf '%s' "$TURNSTILE_SECRET_KEY" | wrangler secret put TURNSTILE_SECRET_KEY
+          printf '%s' "$ZARINPAL_MERCHANT_ID" | wrangler secret put ZARINPAL_MERCHANT_ID
+          printf '%s' "$PRICE_POSTER_TOMAN" | wrangler secret put PRICE_POSTER_TOMAN
+          printf '%s' "$PRICE_VIDEO_TOMAN" | wrangler secret put PRICE_VIDEO_TOMAN
+          printf '%s' "$PRICE_BUNDLE_TOMAN" | wrangler secret put PRICE_BUNDLE_TOMAN
