@@ -1,0 +1,35 @@
+{
+  "commission_target_percent": 10,
+  "commission_condition": "Only if permitted by local law, below any fee cap, with required registration/licensing, agreed in writing, and due only after the rightful owner receives funds.",
+  "case_statuses": [
+    "new",
+    "official_source_checked",
+    "potential_match",
+    "owner_verified_by_authority",
+    "authorization_received",
+    "local_legal_review",
+    "claim_filed_by_owner_or_authorized_agent",
+    "pending_authority",
+    "recovered_confirmed",
+    "closed_no_match",
+    "closed_ineligible"
+  ],
+  "mandatory_controls": [
+    "No impersonation, forged documents, or claims without valid authority.",
+    "No password, OTP, seed phrase, private key, or full payment-card collection.",
+    "No scraping restricted databases or bypassing CAPTCHA, rate limits, or access controls.",
+    "No cold outreach based on leaked or sensitive personal data.",
+    "No promise of recovery or asset value before official confirmation.",
+    "Recovered funds must be paid directly to the rightful owner."
+  ],
+  "required_evidence": [
+    "Official source URL",
+    "Date checked",
+    "Jurisdiction",
+    "Public reference number if lawful",
+    "Owner's evidence of entitlement",
+    "Written authorization",
+    "Local counsel review of licensing and fee rules",
+    "Signed agreement"
+  ]
+}
