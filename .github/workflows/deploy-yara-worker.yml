@@ -48,9 +48,10 @@ jobs:
           PRICE_POSTER_TOMAN: ${{ vars.PRICE_POSTER_TOMAN }}
           PRICE_VIDEO_TOMAN: ${{ vars.PRICE_VIDEO_TOMAN }}
           PRICE_BUNDLE_TOMAN: ${{ vars.PRICE_BUNDLE_TOMAN }}
+          PAYMENT_CALLBACK_URL: ${{ vars.PAYMENT_CALLBACK_URL }}
         run: |
           set -euo pipefail
-          for key in SUPABASE_URL SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY TURNSTILE_SECRET_KEY ZARINPAL_MERCHANT_ID PRICE_POSTER_TOMAN PRICE_VIDEO_TOMAN PRICE_BUNDLE_TOMAN; do
+          for key in SUPABASE_URL SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY TURNSTILE_SECRET_KEY ZARINPAL_MERCHANT_ID PRICE_POSTER_TOMAN PRICE_VIDEO_TOMAN PRICE_BUNDLE_TOMAN PAYMENT_CALLBACK_URL; do
             test -n "${!key}" || { echo "Missing required GitHub secret: $key"; exit 1; }
           done
           printf '%s' "$SUPABASE_URL" | wrangler secret put SUPABASE_URL
@@ -61,3 +62,4 @@ jobs:
           printf '%s' "$PRICE_POSTER_TOMAN" | wrangler secret put PRICE_POSTER_TOMAN
           printf '%s' "$PRICE_VIDEO_TOMAN" | wrangler secret put PRICE_VIDEO_TOMAN
           printf '%s' "$PRICE_BUNDLE_TOMAN" | wrangler secret put PRICE_BUNDLE_TOMAN
+          printf '%s' "$PAYMENT_CALLBACK_URL" | wrangler secret put PAYMENT_CALLBACK_URL
