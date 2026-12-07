@@ -56,3 +56,46 @@
 - مهاجرت اولیه `yara_initial_schema` اجرا شده و چهار جدول `leads`، `orders`، `order_messages` و `payment_events` با RLS فعال تأیید شده‌اند.
 - دسترسی Data API به‌صورت حداقلی تنظیم شده؛ کلید service role هرگز نباید در مرورگر یا مخزن GitHub قرار گیرد.
 - Cloudflare Worker هنوز deploy نشده و secrets، Turnstile و KV هنوز پیکربندی نشده‌اند؛ بنابراین API سایت و ثبت lead عمومی هنوز عملیاتی نیست.
+
+
+## ۵) آماده‌سازی انتشار از GitHub Actions
+
+فایل workflow زیر اضافه شده است:
+`.github/workflows/deploy-yara-worker.yml`
+
+این workflow فقط با اجرای دستی فعال می‌شود تا پیش از تنظیم اسرار، انتشار ناقص و خطای خودکار ایجاد نشود.
+
+### موارد لازم در Cloudflare
+1. یک API Token با دسترسی‌های لازم برای Workers Scripts و KV در همان حساب بساز.
+2. یک KV namespace با نام دلخواه بساز و شناسه آن را بردار.
+3. یک سایت Turnstile برای دامنه فعلی بساز. تا وقتی کلید عمومی Turnstile به فرم سایت وصل نشده، endpoint ثبت سرنخ عمداً درخواست را قبول نمی‌کند.
+4. Worker با نام `yara-ai-api` بعد از اجرای workflow در حساب Cloudflare ساخته/به‌روزرسانی می‌شود.
+
+### مقادیر GitHub
+در مخزن GitHub → Settings → Secrets and variables → Actions این موارد را اضافه کن.
+
+Repository secrets:
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+- `SUPABASE_URL` = آدرس پروژه فعال
+- `SUPABASE_ANON_KEY` = کلید anon/publishable پروژه
+- `SUPABASE_SERVICE_ROLE_KEY` = کلید محرمانه service role؛ فقط در Secrets
+- `TURNSTILE_SECRET_KEY`
+
+Repository variable:
+- `LEAD_RATE_LIMIT_KV_ID` = شناسه KV namespace ساخته‌شده
+
+پس از افزودن این مقادیر، از تب Actions، workflow با نام Deploy Yara AI API را دستی اجرا کن. سپس آدرس Worker را از خروجی deployment بردار و endpoint `/health` را آزمایش کن.
+
+**هشدار:** کلیدها را در گفتگو، فایل‌های مخزن، کد HTML یا اسکرین‌شات عمومی قرار نده. اگر کلید service role قبلاً جایی عمومی شده، آن را rotate کن.
+
+## ۶) کارهای باقی‌مانده پس از انتشار Worker
+- ثبت فرم سایت به API و افزودن Turnstile site key به فرم؛
+- ساخت احراز هویت مشتری و پنل سفارش؛
+- آپلود امن فایل در فضای خصوصی و محدودیت حجم سمت سرور؛
+- اتصال مدل تولید تصویر/ویدئو و مشاور زنده؛
+- تعریف گردش کار قرارداد، پیش‌نمایش و اصلاح؛
+- انتخاب ارائه‌دهنده پرداخت قانونی و قابل استفاده برای ذی‌نفع و کشور مربوط؛
+- اتصال ایمیل/پیام‌رسان پس از تأیید حساب و آزمون واقعی.
+
+تا انجام و آزمایش این موارد، سایت فقط نسخه معرفی و پیش‌نمایش است؛ هیچ سفارش، پرداخت، تولید محتوا یا قرارداد واقعی را تأیید نمی‌کند.
