@@ -33,10 +33,11 @@ jobs:
       - name: Prepare complete static site
         run: |
           mkdir -p "$RUNNER_TEMP/site"
-          git archive --format=tar HEAD index.html policies.html robots.txt sitemap.xml assets | tar -xf - -C "$RUNNER_TEMP/site"
+          git archive --format=tar HEAD index.html policies.html robots.txt sitemap.xml assets unclaimed-assets | tar -xf - -C "$RUNNER_TEMP/site"
           test -s "$RUNNER_TEMP/site/index.html"
           test -s "$RUNNER_TEMP/site/assets/styles.css"
           test -s "$RUNNER_TEMP/site/assets/app.js"
+          test -s "$RUNNER_TEMP/site/unclaimed-assets/index.html"
           find "$RUNNER_TEMP/site" -maxdepth 2 -type f -print
 
       - name: Remove stale Pages artifacts from previous attempts
