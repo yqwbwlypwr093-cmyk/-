@@ -3,5 +3,10 @@ main = "src/index.js"
 compatibility_date = "2026-12-07"
 
 [vars]
-# Replace with the exact public website origin after deployment.
+# Exact origin of the current GitHub Pages site (no trailing slash or path).
 ALLOWED_ORIGIN = "https://yqwbwlypwr093-cmyk.github.io"
+
+[[kv_namespaces]]
+binding = "LEAD_RATE_LIMIT"
+# GitHub Actions replaces this placeholder using the repository variable.
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
