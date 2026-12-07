@@ -27,6 +27,23 @@ function safeText(value, max = 2000) {
 
 async function createLead(request, env) {
   const body = await request.json();
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  if (!env.LEAD_RATE_LIMIT) return json({ error: "rate_limit_not_configured" }, 503);
+  const bucket = `lead:${ip}`;
+  const count = Number(await env.LEAD_RATE_LIMIT.get(bucket) || "0");
+  if (count >= 5) return json({ error: "rate_limited" }, 429);
+  const captchaToken = safeText(body.turnstileToken, 2048);
+  if (!captchaToken) return json({ error: "captcha_required" }, 400);
+  const captchaForm = new FormData();
+  captchaForm.set("secret", required(env, "TURNSTILE_SECRET_KEY"));
+  captchaForm.set("response", captchaToken);
+  captchaForm.set("remoteip", ip);
+  const captchaResponse = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST", body: captchaForm
+  });
+  const captcha = await captchaResponse.json();
+  if (!captcha.success) return json({ error: "captcha_failed" }, 400);
+  await env.LEAD_RATE_LIMIT.put(bucket, String(count + 1), { expirationTtl: 3600 });
   const contact = safeText(body.contact, 240);
   const name = safeText(body.name, 120);
   const details = safeText(body.details, 3000);
